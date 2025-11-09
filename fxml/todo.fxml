@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="todoapp.controller.TodoController"
+            stylesheets="@../style/style.css"
+            prefWidth="1000" prefHeight="700">
+
+    <!-- Left Sidebar -->
+    <left>
+        <VBox fx:id="sidebar" styleClass="sidebar" prefWidth="250" spacing="0">
+            <!-- Header -->
+            <HBox alignment="CENTER_LEFT" styleClass="sidebar-header" spacing="10">
+                <Label text="⚙️" styleClass="app-icon"/>
+                <Label text="FocusFlow" styleClass="app-title"/>
+            </HBox>
+
+            <!-- Navigation -->
+            <VBox styleClass="navigation" spacing="5">
+                <Button text="Tasks" styleClass="nav-button, active" onAction="#showTasks">
+                    <graphic>
+                        <Label text="📋" />
+                    </graphic>
+                </Button>
+                <Button text="Pomodoro" styleClass="nav-button" onAction="#showPomodoro">
+                    <graphic>
+                        <Label text="⏱️" />
+                    </graphic>
+                </Button>
+                <Button text="Goals" styleClass="nav-button" onAction="#showGoals">
+                    <graphic>
+                        <Label text="❤️" />
+                    </graphic>
+                </Button>
+            </VBox>
+
+            <!-- Spacer -->
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- Settings -->
+            <Button text="Settings" styleClass="nav-button" onAction="#showSettings">
+                <graphic>
+                    <Label text="⚙️" />
+                </graphic>
+            </Button>
+        </VBox>
+    </left>
+
+    <!-- Main Content Area -->
+    <center>
+        <VBox styleClass="main-content" spacing="24">
+            <!-- Header with title and sort -->
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <Label text="Tasks" styleClass="page-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <ComboBox fx:id="sortComboBox" styleClass="sort-combo" prefWidth="150"/>
+            </HBox>
+
+            <!-- Progress Section -->
+            <VBox styleClass="progress-section" spacing="8" VBox.vgrow="NEVER">
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Progress" styleClass="progress-label"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="progressPercentage" text="0%" styleClass="progress-percentage"/>
+                </HBox>
+                <HBox alignment="CENTER" HBox.hgrow="ALWAYS">
+                    <ProgressBar fx:id="progressBar" styleClass="progress-bar" progress="0.0" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                </HBox>
+            </VBox>
+
+            <!-- Task List -->
+            <ScrollPane fx:id="taskScrollView" styleClass="task-scroll" fitToWidth="true" VBox.vgrow="ALWAYS">
+                <VBox fx:id="taskContainer" styleClass="task-container" spacing="16"/>
+            </ScrollPane>
+        </VBox>
+    </center>
+
+    <!-- Add Task Button -->
+    <bottom>
+        <StackPane alignment="BOTTOM_RIGHT" styleClass="add-button-container">
+            <Button fx:id="addTaskButton" styleClass="add-task-button" onAction="#showAddTaskDialog">
+                <graphic>
+                    <Label text="+" styleClass="add-icon"/>
+                </graphic>
+            </Button>
+        </StackPane>
+    </bottom>
+
+</BorderPane>

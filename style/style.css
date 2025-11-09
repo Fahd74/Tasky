@@ -1,0 +1,355 @@
+/* Tailwind-inspired styles for JavaFX */
+.root {
+    -fx-background-color: #f6f7f8; /* bg-background-light */
+    -fx-font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+/* Sidebar styling - tw: w-64 flex-shrink-0 bg-background-light dark:bg-background-dark border-r border-border-light dark:border-border-dark */
+.sidebar {
+    -fx-background-color: #f6f7f8; /* bg-background-light */
+    -fx-border-color: #e5e7eb; /* border-border-light */
+    -fx-border-width: 0 1 0 0;
+    -fx-padding: 24; /* p-6 */
+}
+
+/* Sidebar header - tw: flex items-center gap-3 mb-10 */
+.sidebar-header {
+    -fx-padding: 0 0 40 0; /* mb-10 */
+    -fx-spacing: 12; /* gap-3 */
+}
+
+/* App icon - tw: h-8 w-8 text-primary */
+.app-icon {
+    -fx-font-size: 24px;
+    -fx-text-fill: #197fe6; /* text-primary */
+}
+
+/* App title - tw: text-xl font-bold text-foreground-light dark:text-foreground-dark */
+.app-title {
+    -fx-font-size: 20px; /* text-xl */
+    -fx-font-weight: bold;
+    -fx-text-fill: #111827; /* text-foreground-light */
+}
+
+/* Navigation - tw: flex flex-col gap-2 */
+.navigation {
+    -fx-padding: 0 0 20 0;
+    -fx-spacing: 8; /* gap-2 */
+}
+
+/* Nav button - tw: flex items-center gap-3 px-4 py-2 rounded-lg text-subtle-light hover:bg-primary/5 hover:text-primary transition-colors */
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #6b7280; /* text-subtle-light */
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-padding: 8 16; /* py-2 px-4 */
+    -fx-background-radius: 8; /* rounded-lg */
+    -fx-border-radius: 8;
+    -fx-cursor: hand;
+    -fx-alignment: center-left;
+    -fx-spacing: 12; /* gap-3 */
+    -fx-transition: -fx-background-color 0.2s, -fx-text-fill 0.2s; /* transition-colors */
+}
+
+/* Nav button hover - tw: hover:bg-primary/5 hover:text-primary */
+.nav-button:hover {
+    -fx-background-color: rgba(25, 127, 230, 0.05); /* hover:bg-primary/5 */
+    -fx-text-fill: #197fe6; /* hover:text-primary */
+}
+
+/* Nav button active - tw: bg-primary/10 text-primary font-semibold */
+.nav-button.active {
+    -fx-background-color: rgba(25, 127, 230, 0.1); /* bg-primary/10 */
+    -fx-text-fill: #197fe6; /* text-primary */
+    -fx-font-weight: 600; /* font-semibold */
+}
+
+/* Main content styling - tw: flex-1 p-8 overflow-y-auto relative */
+.main-content {
+    -fx-background-color: #f6f7f8; /* bg-background-light */
+    -fx-padding: 32; /* p-8 */
+    -fx-max-width: 900px; /* max-w-4xl */
+}
+
+/* Page title - tw: text-3xl font-bold text-foreground-light dark:text-foreground-dark */
+.page-title {
+    -fx-font-size: 28px; /* text-3xl */
+    -fx-font-weight: bold; /* font-bold */
+    -fx-text-fill: #111827; /* text-foreground-light */
+}
+
+/* Sort combo - tw: w-full bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark rounded-lg focus:ring-primary focus:border-primary */
+.sort-combo {
+    -fx-background-color: #f6f7f8; /* bg-background-light */
+    -fx-border-color: #e5e7eb; /* border-border-light */
+    -fx-border-radius: 8; /* rounded-lg */
+    -fx-background-radius: 8; /* rounded-lg */
+    -fx-padding: 8 12; /* p-2 */
+    -fx-font-size: 14px;
+    -fx-pref-width: 200px; /* w-full */
+}
+
+/* Progress section - tw: mb-6 */
+.progress-section {
+    -fx-padding: 0 0 24 0; /* mb-6 */
+}
+
+/* Progress label - tw: text-base font-medium text-primary */
+.progress-label {
+    -fx-font-size: 16px; /* text-base */
+    -fx-font-weight: 500; /* font-medium */
+    -fx-text-fill: #197fe6; /* text-primary */
+}
+
+/* Progress percentage - tw: text-sm font-medium text-primary */
+.progress-percentage {
+    -fx-font-size: 14px; /* text-sm */
+    -fx-font-weight: 500; /* font-medium */
+    -fx-text-fill: #197fe6; /* text-primary */
+}
+
+/* Progress bar - tw: w-full bg-border-light dark:bg-border-dark rounded-full h-2.5 */
+.progress-bar {
+    -fx-background-color: #e5e7eb; /* bg-border-light */
+    -fx-background-radius: 999; /* rounded-full */
+    -fx-border-radius: 999; /* rounded-full */
+    -fx-pref-height: 10; /* h-2.5 */
+}
+
+/* Progress bar fill - tw: bg-primary h-2.5 rounded-full */
+.progress-bar .bar {
+    -fx-background-color: #197fe6; /* bg-primary */
+    -fx-background-radius: 999; /* rounded-full */
+    -fx-background-insets: 0;
+}
+
+/* Task container - tw: space-y-4 */
+.task-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+.task-scroll .viewport {
+    -fx-background-color: transparent;
+}
+
+.task-container {
+    -fx-spacing: 16; /* space-y-4 */
+    -fx-padding: 0;
+}
+
+/* Task card styling - tw: bg-background-light dark:bg-background-dark p-4 rounded-lg border border-border-light dark:border-border-dark flex items-center gap-4 transition-all hover:shadow-md hover:border-primary/50 */
+.task-card {
+    -fx-background-color: #f6f7f8; /* bg-background-light */
+    -fx-border-color: #e5e7eb; /* border-border-light */
+    -fx-border-width: 1;
+    -fx-border-radius: 8; /* rounded-lg */
+    -fx-background-radius: 8; /* rounded-lg */
+    -fx-padding: 16; /* p-4 */
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.02), 4, 0, 0, 2);
+    -fx-cursor: hand;
+    -fx-transition: -fx-border-color 0.2s, -fx-effect 0.2s; /* transition-all */
+}
+
+.task-card:hover {
+    -fx-border-color: rgba(25, 127, 230, 0.5); /* hover:border-primary/50 */
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 8, 0, 0, 4); /* hover:shadow-md */
+}
+
+/* Task title - tw: font-medium text-foreground-light dark:text-foreground-dark */
+.task-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: 500; /* font-medium */
+    -fx-text-fill: #111827; /* text-foreground-light */
+}
+
+/* Task title completed - tw: line-through text-subtle-light dark:text-subtle-dark */
+.task-title.completed {
+    -fx-strikethrough: true;
+    -fx-text-fill: #6b7280; /* text-subtle-light */
+}
+
+/* Task due date - tw: text-sm text-subtle-light dark:text-subtle-dark */
+.task-due-date {
+    -fx-font-size: 14px; /* text-sm */
+    -fx-text-fill: #6b7280; /* text-subtle-light */
+}
+
+/* Task checkbox - tw: h-5 w-5 rounded text-primary focus:ring-primary border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark */
+.task-checkbox .box {
+    -fx-background-color: #f6f7f8; /* bg-background-light */
+    -fx-border-color: #e5e7eb; /* border-border-light */
+    -fx-border-radius: 4; /* rounded */
+    -fx-background-radius: 4; /* rounded */
+    -fx-min-width: 20; /* w-5 */
+    -fx-min-height: 20; /* h-5 */
+    -fx-padding: 2;
+}
+
+.task-checkbox:selected .box {
+    -fx-background-color: #197fe6; /* bg-primary when checked */
+    -fx-border-color: #197fe6; /* border-primary when checked */
+}
+
+.task-checkbox .mark {
+    -fx-shape: "M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z";
+    -fx-background-color: transparent;
+}
+
+.task-checkbox:selected .mark {
+    -fx-background-color: white; /* White checkmark when checked */
+}
+
+/* Priority tags - tw: px-2 py-1 text-xs font-semibold rounded-full */
+.priority-tag {
+    -fx-padding: 4 8; /* px-2 py-1 */
+    -fx-background-radius: 999; /* rounded-full */
+    -fx-font-size: 12px; /* text-xs */
+    -fx-font-weight: 600; /* font-semibold */
+    -fx-text-fill: #111827;
+}
+
+/* Priority high - tw: text-red-800 bg-red-100 */
+.priority-high {
+    -fx-background-color: #fee2e2; /* bg-red-100 */
+    -fx-text-fill: #991b1b; /* text-red-800 */
+}
+
+/* Priority medium - tw: text-yellow-800 bg-yellow-100 */
+.priority-medium {
+    -fx-background-color: #fef3c7; /* bg-yellow-100 */
+    -fx-text-fill: #92400e; /* text-yellow-800 */
+}
+
+/* Priority low - tw: text-green-800 bg-green-100 */
+.priority-low {
+    -fx-background-color: #d1fae5; /* bg-green-100 */
+    -fx-text-fill: #065f46; /* text-green-800 */
+}
+
+/* Delete button */
+.delete-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0 0 0 8;
+    -fx-cursor: hand;
+    -fx-opacity: 0.5;
+    -fx-transition: -fx-opacity 0.2s;
+}
+
+.delete-button:hover {
+    -fx-opacity: 1.0;
+    -fx-text-fill: #ef4444; /* Red color on hover */
+}
+
+/* Add task button - tw: absolute bottom-8 right-8 bg-primary text-white rounded-full h-14 w-14 flex items-center justify-center shadow-lg hover:bg-primary/90 transition-transform transform hover:scale-105 */
+.add-button-container {
+    -fx-padding: 0 32 32 0;
+}
+
+.add-task-button {
+    -fx-background-color: #197fe6; /* bg-primary */
+    -fx-background-radius: 999; /* rounded-full */
+    -fx-min-width: 56; /* w-14 */
+    -fx-min-height: 56; /* h-14 */
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 10, 0, 0, 4); /* shadow-lg */
+    -fx-cursor: hand;
+    -fx-transition: -fx-background-color 0.2s, -fx-scale-x 0.2s, -fx-scale-y 0.2s; /* transition-transform */
+}
+
+.add-task-button:hover {
+    -fx-background-color: derive(#197fe6, -10%); /* hover:bg-primary/90 */
+    -fx-scale-x: 1.05; /* hover:scale-105 */
+    -fx-scale-y: 1.05; /* hover:scale-105 */
+}
+
+.add-icon {
+    -fx-font-size: 24px;
+    -fx-text-fill: white; /* text-white */
+    -fx-font-weight: bold;
+}
+
+/* Dialog styling */
+.dialog-pane {
+    -fx-background-color: #ffffff;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+}
+
+.dialog-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #111827;
+}
+
+.dialog-content {
+    -fx-spacing: 16;
+    -fx-padding: 20;
+}
+
+.form-field {
+    -fx-spacing: 8;
+}
+
+.form-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-text-fill: #374151;
+}
+
+.form-input {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d1d5db;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 12;
+}
+
+.form-input:focused {
+    -fx-border-color: #197fe6;
+}
+
+.form-combo {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d1d5db;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 12;
+}
+
+.form-combo:focused {
+    -fx-border-color: #197fe6;
+}
+
+.dialog-buttons {
+    -fx-spacing: 12;
+    -fx-alignment: center-right;
+}
+
+.dialog-button {
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-padding: 8 16;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-cursor: hand;
+}
+
+.dialog-button.primary {
+    -fx-background-color: #197fe6;
+    -fx-text-fill: #ffffff;
+}
+
+.dialog-button.primary:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+.dialog-button.secondary {
+    -fx-background-color: #f3f4f6;
+    -fx-text-fill: #374151;
+}
+
+.dialog-button.secondary:hover {
+    -fx-background-color: #e5e7eb;
+}
