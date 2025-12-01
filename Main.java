@@ -1,10 +1,10 @@
-package todoapp;
+package Tasky;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import todoapp.controller.TodoController;
+import Tasky.controller.TodoController;
 
 public class Main extends Application {
     @Override

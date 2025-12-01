@@ -1,4 +1,4 @@
-package todoapp.controller;
+package Tasky.controller;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -13,7 +13,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
-import todoapp.todo.Task;
+import Tasky.todo.Task;
 import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.List;

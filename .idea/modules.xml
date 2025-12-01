@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/Tasky-Test.iml" filepath="$PROJECT_DIR$/Tasky-Test.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Tasky.iml" filepath="$PROJECT_DIR$/Tasky.iml" />
     </modules>
   </component>
 </project>
