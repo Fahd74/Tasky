@@ -14,6 +14,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import Tasky.todo.Task;
+import Tasky.service.TodoApiService;
 import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.List;
@@ -21,18 +22,27 @@ import java.util.stream.Collectors;
 
 public class TodoController {
 
-    @FXML private VBox taskContainer;
-    @FXML private ProgressBar progressBar;
-    @FXML private Label progressPercentage;
-    @FXML private ComboBox<String> sortComboBox;
+    @FXML
+    private VBox taskContainer;
+    @FXML
+    private ProgressBar progressBar;
+    @FXML
+    private Label progressPercentage;
+    @FXML
+    private ComboBox<String> sortComboBox;
 
     private ObservableList<Task> tasks = FXCollections.observableArrayList();
     private Stage primaryStage;
+    private TodoApiService todoApiService;
+    private static final String API_BASE_URL = "http://localhost:8080";
 
     @FXML
     public void initialize() {
-        // Initialize with sample data
-        addSampleTasks();
+        // Initialize API service
+        todoApiService = new TodoApiService(API_BASE_URL);
+
+        // Load todos from backend
+        loadTodosFromApi();
         updateTaskDisplay();
         updateProgress();
 
@@ -54,6 +64,19 @@ public class TodoController {
 
         // Mark one task as completed
         tasks.get(1).setCompleted(true);
+    }
+
+    /**
+     * Load todos from backend API
+     */
+    private void loadTodosFromApi() {
+        try {
+            List<Task> apiTasks = todoApiService.getAllTodos();
+            tasks.clear();
+            tasks.addAll(apiTasks);
+        } catch (Exception e) {
+            showError("Failed to load todos from server", e);
+        }
     }
 
     @FXML
@@ -116,9 +139,15 @@ public class TodoController {
             LocalDate dueDate = dueDatePicker.getValue();
 
             Task newTask = new Task(title, priority, dueDate);
-            tasks.add(newTask);
-            updateTaskDisplay();
-            updateProgress();
+            // Save to backend
+            try {
+                Task savedTask = todoApiService.createTodo(newTask);
+                tasks.add(savedTask);
+                updateTaskDisplay();
+                updateProgress();
+            } catch (Exception ex) {
+                showError("Failed to create todo", ex);
+            }
             dialog.close();
         });
 
@@ -203,9 +232,17 @@ public class TodoController {
 
             alert.showAndWait().ifPresent(response -> {
                 if (response == ButtonType.OK) {
-                    tasks.remove(task);
-                    updateTaskDisplay();
-                    updateProgress();
+                    // Delete from backend
+                    try {
+                        if (task.getBackendId() != null) {
+                            todoApiService.deleteTodo(task.getBackendId());
+                        }
+                        tasks.remove(task);
+                        updateTaskDisplay();
+                        updateProgress();
+                    } catch (Exception ex) {
+                        showError("Failed to delete todo", ex);
+                    }
                 }
             });
         });
@@ -272,8 +309,16 @@ public class TodoController {
             task.setPriority(priorityCombo.getValue());
             task.setDueDate(dueDatePicker.getValue());
 
-            updateTaskDisplay();
-            updateProgress();
+            // Update in backend
+            try {
+                if (task.getBackendId() != null) {
+                    todoApiService.updateTodo(task);
+                }
+                updateTaskDisplay();
+                updateProgress();
+            } catch (Exception ex) {
+                showError("Failed to update todo", ex);
+            }
             dialog.close();
         });
 
@@ -287,18 +332,18 @@ public class TodoController {
         dialog.showAndWait();
     }
 
-//    private void deleteTask(Task task) {
-//        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-//        alert.setTitle("Delete Task");
-//        alert.setHeaderText("Are you sure you want to delete this task?");
-//        alert.setContentText("This action cannot be undone.");
-//
-//        if (alert.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
-//            tasks.remove(task);
-//            updateTaskDisplay();
-//            updateProgress();
-//        }
-//    }
+    // private void deleteTask(Task task) {
+    // Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+    // alert.setTitle("Delete Task");
+    // alert.setHeaderText("Are you sure you want to delete this task?");
+    // alert.setContentText("This action cannot be undone.");
+    //
+    // if (alert.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
+    // tasks.remove(task);
+    // updateTaskDisplay();
+    // updateProgress();
+    // }
+    // }
 
     private void sortTasks() {
         updateTaskDisplay();
@@ -317,7 +362,8 @@ public class TodoController {
                         .collect(Collectors.toList());
             case "Sort by Due Date":
                 return tasks.stream()
-                        .sorted(Comparator.comparing(task -> task.getDueDate() == null ? LocalDate.MAX : task.getDueDate()))
+                        .sorted(Comparator
+                                .comparing(task -> task.getDueDate() == null ? LocalDate.MAX : task.getDueDate()))
                         .collect(Collectors.toList());
             case "Sort Alphabetically":
                 return tasks.stream()
@@ -346,6 +392,15 @@ public class TodoController {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setHeaderText(null);
         alert.setContentText(message);
+        alert.showAndWait();
+    }
+
+    private void showError(String message, Exception e) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Error");
+        alert.setHeaderText(message);
+        alert.setContentText(e.getMessage());
+        e.printStackTrace(); // Log to console
         alert.showAndWait();
     }
 

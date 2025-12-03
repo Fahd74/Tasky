@@ -10,6 +10,10 @@ public class Task {
     private boolean completed;
     private String id;
 
+    // Backend integration fields
+    private Long backendId; // ID from backend database
+    private String description; // Description field from backend
+
     public enum Priority {
         LOW("Low"),
         MEDIUM("Medium"),
@@ -75,12 +79,28 @@ public class Task {
         this.id = id;
     }
 
+    public Long getBackendId() {
+        return backendId;
+    }
+
+    public void setBackendId(Long backendId) {
+        this.backendId = backendId;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
     // Helper methods
     public String getFormattedDueDate() {
         if (dueDate == null) {
             return "No Due Date";
         }
-        
+
         LocalDate today = LocalDate.now();
         if (dueDate.equals(today)) {
             return "Due: Today";

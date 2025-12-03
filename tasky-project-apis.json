@@ -1,0 +1,122 @@
+{
+	"apiDocumentation": {
+		"baseUrl": "https://tasky-platform-api-copy-production.up.railway.app/",
+		"endpoints": [
+
+
+
+			{
+				"section": "Auth",
+				"name": "Register User",
+				"method": "POST",
+				"path": "/auth/register",
+				"authRequired": false,
+				"body": {
+					"name": "",
+					"email": "",
+					"password": ""
+				}
+			},
+			{
+				"section": "Auth",
+				"name": "Login User",
+				"method": "POST",
+				"path": "/auth/login",
+				"authRequired": false,
+				"body": {
+					"email": "",
+					"password": ""
+				}
+			},
+
+
+
+			{
+				"section": "Todo",
+				"name": "Get All Todos",
+				"method": "GET",
+				"path": "/todo",
+				"body": null
+			},
+			{
+				"section": "Todo",
+				"name": "Create Todo",
+				"method": "POST",
+				"path": "/todo",
+				"body": {
+					"title": "",
+					"description": "",
+					"completed": false
+				}
+			},
+			{
+				"section": "Todo",
+				"name": "Update Todo",
+				"method": "PUT",
+				"path": "/todo/{id}",
+				"body": {
+					"title": "",
+					"description": "",
+					"completed": true
+				}
+			},
+			{
+				"section": "Todo",
+				"name": "Delete Todo",
+				"method": "DELETE",
+				"path": "/todo/{id}",
+				"body": null
+			},
+
+
+
+			{
+				"section": "Goal",
+				"name": "Get All Goals",
+				"method": "GET",
+				"path": "/goal",
+				"body": null
+			},
+			{
+				"section": "Goal",
+				"name": "Create Goal",
+				"method": "POST",
+				"path": "/goal",
+				"body": {
+					"title": "",
+					"description": ""
+				}
+			},
+			{
+				"section": "Goal",
+				"name": "Update Goal",
+				"method": "PUT",
+				"path": "/goal/{id}",
+				"body": {
+					"title": "",
+					"description": ""
+				}
+			},
+			{
+				"section": "Goal",
+				"name": "Delete Goal",
+				"method": "DELETE",
+				"path": "/goal/{id}",
+				"body": null
+			},
+
+
+
+			{
+				"section": "Pomodoro",
+				"name": "Pomodoro",
+				"method": "POST",
+				"path": "/goal",
+				"body": {
+					"todo_id": ""
+				}
+			}
+
+		]
+	}
+}
